@@ -14,7 +14,7 @@
 * Create a project at https://console.firebase.google.com/ (or use an existing one)
 * Add required dependencies to your android studio project (either manually or use Firebase Assistant plugin for Android Studio)
 
-![image](https://user-images.githubusercontent.com/34152018/98970787-ed0c2f00-2542-11eb-9a24-9ffd03409592.png)
+![image](https://user-images.githubusercontent.com/34152018/98971474-c6022d00-2543-11eb-99a7-11ae7ebca0f6.png)
 
 Recommended dependency versions to use within your app (or use whatever would be compatible with what is used within the SDK):
 - Project (top-level) `build.gradle`:
