@@ -1,0 +1,48 @@
+# Add the SDK to your project
+
+    dependencies {
+        implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
+    }
+
+# Extend the PushKFirebaseService
+
+## Create a class that extends PushKFirebaseService
+
+    class MyPushKMessagingService : PushKFirebaseService(
+        PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text")
+    ) {
+
+        override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
+            super.onReceiveDataPush(appIsInForeground, remoteMessage)
+        }
+
+        override fun onDisplayNotification(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
+            super.onDisplayNotification(appIsInForeground, remoteMessage)
+        }
+
+        override fun onUnableToDisplayNotification(
+            areNotificationsEnabled: Boolean,
+            appIsInForeground: Boolean,
+            remoteMessage: RemoteMessage
+        ) {
+            super.onUnableToDisplayNotification(
+                areNotificationsEnabled,
+                appIsInForeground,
+                remoteMessage
+            )
+        }
+    }
+
+## Add the service to your AndroidManifest.xml
+
+    <service
+            android:name=".MyPushKMessagingService"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:enabled="true"
+            android:exported="true"
+            android:stopWithTask="false"
+            >
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
