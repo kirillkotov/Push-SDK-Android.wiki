@@ -1,6 +1,6 @@
 ## Add the SDK to your project
 
-### Make sure you have declared maven repository in your top(project) level build.gradle
+Make sure you have declared maven repository in your top(project) level build.gradle
 
     allprojects {
         repositories {
@@ -10,7 +10,7 @@
         }
     }
 
-### Add dependency to your module(app) level build.gradle
+Add dependency to your module(app) level build.gradle
 
     dependencies {
         implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
@@ -22,7 +22,7 @@
 
 ## Extend the PushKFirebaseService
 
-### Create a class that extends PushKFirebaseService
+Create a class that extends PushKFirebaseService
 
     class MyPushKMessagingService : PushKFirebaseService(
         PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text")
@@ -49,7 +49,7 @@
         }
     }
 
-### Add the service to your AndroidManifest.xml
+Add the service to your AndroidManifest.xml
 
     <service
             android:name=".MyPushKMessagingService"
