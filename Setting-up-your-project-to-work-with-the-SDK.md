@@ -15,7 +15,7 @@
 * Add required dependencies to your android studio project (either manually or use Firebase Assistant plugin for Android Studio)
 
 Recommended dependency versions to use with our app (or use whatever would be compatible with what is used within the SDK):
-Project (top-level) `build.gradle`:
+- Project (top-level) `build.gradle`:
 ```
 buildscript {
     dependencies {
@@ -24,7 +24,7 @@ buildscript {
     }
 }
 ```
-Module (app-level) `build.gradle`:
+- Module (app-level) `build.gradle`:
 ```
 dependencies {
     ...
