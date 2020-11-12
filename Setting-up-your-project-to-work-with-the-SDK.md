@@ -24,7 +24,7 @@ https://firebase.google.com/docs/android/learn-more
 ## Add the SDK to your project
 
 Make sure you have declared maven repository in your project (top-level) build.gradle
-
+```
     allprojects {
         repositories {
             maven {
@@ -32,19 +32,21 @@ Make sure you have declared maven repository in your project (top-level) build.g
             }
         }
     }
-
+```
 Add dependency to your module (app-level) build.gradle
-
+```
     dependencies {
         implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
     }
-
+```
 ## Extend the PushKFirebaseService
 
 Create a class that extends PushKFirebaseService
 
-Specify "title" and "text" which may be displayed by the system in the "summary notification". Or read more about receiving push messages and displaying notifications using the PushSDK ~~here~~
-    
+Specify "title" and "text" which may be displayed by the system in the "summary notification". 
+
+Read more about receiving push messages and displaying notifications using the PushSDK [here](https://github.com/kirillkotov/Push-SDK-Android/wiki/Receiving-push-messages-and-showing-notifications)
+```
     class MyPushKMessagingService : PushKFirebaseService(
         PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text")
     ) {
@@ -69,9 +71,9 @@ Specify "title" and "text" which may be displayed by the system in the "summary 
             )
         }
     }
-
+```
 Add the service to your AndroidManifest.xml
-
+```
     <service
             android:name=".MyPushKMessagingService"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
@@ -83,3 +85,4 @@ Add the service to your AndroidManifest.xml
                 <action android:name="com.google.firebase.MESSAGING_EVENT"/>
             </intent-filter>
         </service>
+```
