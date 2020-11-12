@@ -1,3 +1,5 @@
+First of all - read the guide on how to set up your project to work with the SDK - [Setting up your project to work with the SDK](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK)
+
 ### Init the SDK:
     val pushSDK = PushSDK(
         this, 
