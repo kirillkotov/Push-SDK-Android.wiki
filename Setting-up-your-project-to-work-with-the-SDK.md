@@ -23,7 +23,7 @@ https://firebase.google.com/docs/android/learn-more
 
 ## Add the SDK to your project
 
-Make sure you have declared maven repository in your project (top-level) build.gradle
+Make sure you have declared maven repository in your project (top-level) `build.gradle`
 ```
     allprojects {
         repositories {
@@ -33,7 +33,7 @@ Make sure you have declared maven repository in your project (top-level) build.g
         }
     }
 ```
-Add dependency to your module (app-level) build.gradle
+Add dependency to your module (app-level) `build.gradle`
 ```
     dependencies {
         implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
@@ -41,9 +41,9 @@ Add dependency to your module (app-level) build.gradle
 ```
 ## Extend the PushKFirebaseService
 
-Create a class that extends PushKFirebaseService
+Create a class that extends `PushKFirebaseService`
 
-Specify "title" and "text" which may be displayed by the system in the "summary notification". 
+Specify `title` and `text` which may be displayed by the system in the "summary notification". 
 
 Read more about receiving push messages and displaying notifications using the PushSDK [here](https://github.com/kirillkotov/Push-SDK-Android/wiki/Receiving-push-messages-and-showing-notifications)
 ```kotlin
@@ -71,7 +71,7 @@ class MyPushKFirebaseService : PushKFirebaseService(
     }
 }
 ```
-Add the service to your AndroidManifest.xml
+Add the service to your `AndroidManifest.xml`
 ```xml
         <service
             android:name=".MyPushKFirebaseService"
