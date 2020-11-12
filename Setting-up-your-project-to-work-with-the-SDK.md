@@ -155,5 +155,8 @@ Log.d("TAG", answer0.toString())
 ```
 
 ## **Your application should now be able to receive push messages**
+`Note:` By default, notifications would only appear when 
 
-For more usage information - please see the [SDK method reference page](https://github.com/kirillkotov/Push-SDK-Android/wiki/SDK-method-reference)
+For more usage information - please see:
+* [Receiving push messages and showing notifications](https://github.com/kirillkotov/Push-SDK-Android/wiki/Receiving-push-messages-and-showing-notifications)
+* [SDK method reference page](https://github.com/kirillkotov/Push-SDK-Android/wiki/SDK-method-reference)
