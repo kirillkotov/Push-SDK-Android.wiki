@@ -1,5 +1,17 @@
 ## Add the SDK to your project
 
+### Make sure you have declared maven repository in your project level build.gradle
+
+    allprojects {
+        repositories {
+            maven {
+                url 'https://jitpack.io'
+            }
+        }
+    }
+
+### Add dependency to your app level build.gradle
+
     dependencies {
         implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
     }
