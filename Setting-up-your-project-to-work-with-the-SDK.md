@@ -93,7 +93,7 @@ Init the SDK with the following basic parameters:
 * `context` - the context you would like to use
 * `basePushURL` - base URL path to the API
 
-```
+```kotlin
 val pushSDK = PushSDK(
     context = this,
     basePushURL = "https://yourapilink.com/version/"
@@ -103,7 +103,7 @@ val pushSDK = PushSDK(
 ### Register your device/application:
 
 * Either register your device by using:
-```
+```kotlin
 pushSDK.push_register_new(
     "Client_API_Key",  //API key that you would be provided with
     "App_Fingerprint", //APP fingerprint that you would be provided with
@@ -117,7 +117,7 @@ pushSDK.push_update_registration()
 This will register the device withing the system and automatically pick up your current firebase cloud messaging token
 
 * Or register your device by manually specifying your firebase cloud messaging token:
-```
+```kotlin
 pushSDK.push_register_new(
     "Client_API_Key",  //API key that you would be provided with
     "App_Fingerprint", //APP fingerprint that you would be provided with
