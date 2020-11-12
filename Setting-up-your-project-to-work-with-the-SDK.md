@@ -74,6 +74,9 @@ class MyPushKFirebaseService : PushKFirebaseService(
 ```
 Add the service to your `AndroidManifest.xml`
 ```xml
+<application
+...>
+
 <service
     android:name=".MyPushKFirebaseService"
     android:enabled="true"
@@ -84,6 +87,8 @@ Add the service to your `AndroidManifest.xml`
         <action android:name="com.google.firebase.MESSAGING_EVENT" />
     </intent-filter>
 </service>
+
+</application>
 ```
 
 ## Start using the SDK:
