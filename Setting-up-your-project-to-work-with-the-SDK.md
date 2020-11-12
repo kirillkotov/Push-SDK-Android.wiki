@@ -122,7 +122,7 @@ Which would produce a similar output if successful:
 ```
 D/TAG: PushKFunAnswerRegister(code=200, result=Ok, description=Success, deviceId=1066, token=c71b4bc05ee24f8eac007cc63d8ff2c4, userId=82, userPhone=88002000600, createdAt=2020-10-29T08:12:33.194942+00)
 ```
-
+Then update registration:
 ```kotlin
 val answer2 = pushSDK.push_update_registration()
 Log.d("TAG", answer2.toString())
@@ -131,7 +131,6 @@ Which would produce a similar output if successful:
 ```
 D/TAG: PushKFunAnswerGeneral(code=200, result=OK, description=Success, body={"deviceId": 1066})
 ```
-
 This will register the device within the system and automatically pick up your current firebase cloud messaging token
 
 * Or register your device by manually specifying your firebase cloud messaging token:
