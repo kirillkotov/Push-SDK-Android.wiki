@@ -65,29 +65,29 @@ Params:
 
 Usage example:
 ```kotlin
-
+pushSDK.push_update_registration()
 ```
 
 ## push_clear_current_device
 
-Remove the current device from database (if registered)
+Unregister the current device from database (if registered)
 
 Params:
 
 Usage example:
 ```kotlin
-
+pushSDK.push_clear_current_device()
 ```
 
 ## push_clear_all_device
 
-Remove all devices registered with the current phone number from database
+Unregister all devices registered with the current phone number from database
 
 Params:
 
 Usage example:
 ```kotlin
-
+pushSDK.push_clear_all_device()
 ```
 
 ## push_get_device_all_from_server
@@ -106,10 +106,11 @@ Usage example:
 Get message history
 
 Params:
+* `period` - amount of time to get message history for
 
 Usage example:
 ```kotlin
-
+pushSDK.push_get_message_history(3600)
 ```
 
 ## push_check_queue
@@ -120,7 +121,7 @@ Params:
 
 Usage example:
 ```kotlin
-
+pushSDK.push_check_queue()
 ```
 
 ## push_send_message_callback
@@ -128,10 +129,12 @@ Usage example:
 Send a message to the server and receive a callback
 
 Params:
+* `message_id` - id of the message
+* `message_text` - text of the message
 
 Usage example:
 ```kotlin
-
+pushSDK.push_send_message_callback("message_id", "message_text")
 ```
 
 ## push_message_delivery_report
@@ -139,10 +142,11 @@ Usage example:
 Send a delivery report for a specific message
 
 Params:
+* `message_id` - message id to get the delivery report for
 
 Usage example:
 ```kotlin
-
+pushSDK.push_message_delivery_report("message_id")
 ```
 
 ## rewrite_msisdn
@@ -150,10 +154,11 @@ Usage example:
 Change phone number
 
 Params:
+* `newmsisdn` - new phone number
 
 Usage example:
 ```kotlin
-
+pushSDK.rewrite_msisdn(88002000600)
 ```
 
 ## rewrite_password
@@ -161,8 +166,9 @@ Usage example:
 Change password
 
 Params:
+* `newPassword` - new password
 
 Usage example:
 ```kotlin
-
+pushSDK.rewrite_password(newpassword)
 ```
