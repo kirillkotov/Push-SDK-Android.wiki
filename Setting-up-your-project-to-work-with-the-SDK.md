@@ -108,7 +108,7 @@ val pushSDK = PushSDK(
 
 ### Register your device/application:
 
-* Either register your device by using:
+* **Either register your device by using:**
 ```kotlin
 val answer1 = pushSDK.push_register_new(
     "Client_API_Key",  //API key that you would be provided with
@@ -133,7 +133,7 @@ D/TAG: PushKFunAnswerGeneral(code=200, result=OK, description=Success, body={"de
 ```
 This will register the device within the system and automatically pick up your current firebase cloud messaging token
 
-* Or register your device by manually specifying your firebase cloud messaging token:
+* **Or register your device by manually specifying your firebase cloud messaging token:**
 ```kotlin
 pushSDK.push_register_new(
     "Client_API_Key",  //API key that you would be provided with
