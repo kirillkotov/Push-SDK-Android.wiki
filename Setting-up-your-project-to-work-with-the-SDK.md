@@ -183,7 +183,7 @@ val answer1 = pushSDK.push_register_new(
 Log.d("TAG", answer1.toString())
 ```
 
-This will register the device withing the system and use the specified firebase cloud messaging token
+This will register the device within the system and use the specified firebase cloud messaging token
 
 `Note:`
 In case you are trying out this code for the first time, you may want to unregister all devices before registering a new one, so that registration would pass every time. You may do so by adding the following code before registering a device:
