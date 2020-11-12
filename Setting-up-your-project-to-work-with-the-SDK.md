@@ -12,6 +12,8 @@
 ### You need to connect your app to your firebase project
 
 * Create a project at https://console.firebase.google.com/ (or use an existing one)
+![image](https://user-images.githubusercontent.com/34152018/98972757-7290de80-2545-11eb-88f7-ae3a7d6fbba4.png)
+
 * Add required dependencies to your android studio project (either manually or use Firebase Assistant plugin for Android Studio)
 
 ![image](https://user-images.githubusercontent.com/34152018/98971474-c6022d00-2543-11eb-99a7-11ae7ebca0f6.png)
