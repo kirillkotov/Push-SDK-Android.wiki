@@ -98,7 +98,7 @@ Params:
 
 Usage example:
 ```kotlin
-
+pushSDK.push_get_device_all_from_server()
 ```
 
 ## push_get_message_history
