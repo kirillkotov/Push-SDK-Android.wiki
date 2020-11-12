@@ -9,14 +9,31 @@
 
 ## Add Firebase cloud messaging to your project
 
-You need to connect your app to your firebase project
+### You need to connect your app to your firebase project
 
-### Either use official documentation:
+* Create a project at https://console.firebase.google.com/ (or use an existing one)
+* Add required dependencies to your android studio project (either manually or use Firebase Assistant plugin for Android Studio)
+
+Recommended dependency versions to use with our app(or use whatever would be compatible with what is used within the SDK):
+Project (top-level) `build.gradle`:
+```
+buildscript {
+    dependencies {
+        ...
+        classpath 'com.google.gms:google-services:4.3.4'
+    }
+}
+```
+Module (app-level) `build.gradle`:
+```
+dependencies {
+    ...
+    implementation 'com.google.firebase:firebase-messaging:21.0.0'
+}
+```
+
+Read more at:
 https://firebase.google.com/docs/android/learn-more
-
-### Or follow our guide(Recommended):
-    
-    TODO: Describe
 
 ## Get credentials for your app
 
