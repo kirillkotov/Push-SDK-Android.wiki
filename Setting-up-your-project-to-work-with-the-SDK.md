@@ -27,6 +27,7 @@ Make sure you have declared maven repository in your project (top-level) `build.
 ```
 allprojects {
     repositories {
+        ...
         maven {
             url 'https://jitpack.io'
         }
