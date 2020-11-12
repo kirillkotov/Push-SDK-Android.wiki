@@ -6,7 +6,7 @@
 
 # Extend the PushKFirebaseService
 
-## Create a class that extends PushKFirebaseService
+### Create a class that extends PushKFirebaseService
 
     class MyPushKMessagingService : PushKFirebaseService(
         PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text")
