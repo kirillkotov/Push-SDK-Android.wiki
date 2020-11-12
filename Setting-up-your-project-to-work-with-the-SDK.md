@@ -72,7 +72,7 @@ class MyPushKFirebaseService : PushKFirebaseService(
 }
 ```
 Add the service to your AndroidManifest.xml
-```
+```xml
         <service
             android:name=".MyPushKFirebaseService"
             android:enabled="true"
