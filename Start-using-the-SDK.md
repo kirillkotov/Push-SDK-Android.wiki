@@ -19,4 +19,4 @@
 
 **Your application should now be able to receive push messages**
 
-For usage information - please see the [SDK method reference page](https://github.com/kirillkotov/Push-SDK-Android/wiki/SDK-method-reference)
+For more usage information - please see the [SDK method reference page](https://github.com/kirillkotov/Push-SDK-Android/wiki/SDK-method-reference)
