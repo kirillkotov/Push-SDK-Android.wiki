@@ -1,3 +1,5 @@
+# THE PAGE IS UNDER DEVELOPMENT, INFORMATION MAY NOT BE EXHAUSTIVE, ACTUAL INFORMATION MAY DIFFER
+
 # PushSDK class
 
 Main class, used for initialization
@@ -24,6 +26,39 @@ val pushSDK = PushSDK(
     context = this,
     basePushURL = "https://yourapilink.com/version/"
 )
+```
+
+# Callbacks
+
+Each method would return an answer upon finishing execution
+
+The answer structure is as follows:
+
+* Answer structure returned by registration methods:
+
+```kotlin
+public data class HyberFunAnswerRegister(
+    val code: Int,
+    val result: String,
+    val description: String,
+    val deviceId: String,
+    val token: String,
+    val userId: String,
+    val userPhone: String,
+    val createdAt: String
+)
+```
+
+* Answer structure returned by other methods:
+
+```kotlin
+public data class HyberFunAnswerGeneral(
+    val code: Int,
+    val result: String,
+    val description: String,
+    val body: String
+)
+
 ```
 
 ## push_register_new
