@@ -16,7 +16,7 @@ Or follow our guide:
 
 ## Add the SDK to your project
 
-Make sure you have declared maven repository in your top(project) level build.gradle
+Make sure you have declared maven repository in your project(top-level) build.gradle
 
     allprojects {
         repositories {
@@ -26,7 +26,7 @@ Make sure you have declared maven repository in your top(project) level build.gr
         }
     }
 
-Add dependency to your module(app) level build.gradle
+Add dependency to your module(app-level) build.gradle
 
     dependencies {
         implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
