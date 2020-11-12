@@ -110,7 +110,9 @@ pushSDK.push_register_new(
     "UserMsisdn", //Device's phone number
     "UserPassword" //password, associated with Device's phone number
 )
+```
 
+```kotlin
 pushSDK.push_update_registration()
 ```
 
