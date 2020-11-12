@@ -14,6 +14,10 @@ Or follow our guide:
 
     TODO: Describe
 
+## Get credentials for your app
+
+    TODO: Describe
+
 ## Add the SDK to your project
 
 Make sure you have declared maven repository in your project (top-level) build.gradle
