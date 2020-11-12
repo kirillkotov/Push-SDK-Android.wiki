@@ -31,6 +31,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-messaging:21.0.0'
 }
 ```
+- Make sure you add proper `google-services.json` file to the root of your app module
 
 Read more at:
 https://firebase.google.com/docs/android/learn-more
@@ -38,7 +39,7 @@ https://firebase.google.com/docs/android/learn-more
 ## Get credentials for your app
 
 * Provide your firebase project's cloud messaging server key to the PushSDK representative, and obtain required credentials to work with the SDK
-`TODO: Pic`
+* `TODO: Pic`
 
 ## Add the SDK to your project
 
@@ -174,7 +175,7 @@ val answer0 = pushSDK.push_clear_all_device()
 Log.d("TAG", answer0.toString())
 ```
 
-## Your application should now be able to receive push messages
+## Your application should now be able to receive push messages from the api
 `Note:` By default, notifications would only appear when your application is in background.
 
 ## For more usage information - please see:
