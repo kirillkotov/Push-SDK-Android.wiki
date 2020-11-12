@@ -37,7 +37,7 @@ The answer structure is as follows:
 * Answer structure returned by registration methods:
 
 ```kotlin
-public data class HyberFunAnswerRegister(
+public data class PushKFunAnswerRegister(
     val code: Int,
     val result: String,
     val description: String,
@@ -52,7 +52,7 @@ public data class HyberFunAnswerRegister(
 * Answer structure returned by other methods:
 
 ```kotlin
-public data class HyberFunAnswerGeneral(
+public data class PushKFunAnswerGeneral(
     val code: Int,
     val result: String,
     val description: String,
