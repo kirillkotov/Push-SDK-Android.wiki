@@ -197,4 +197,4 @@ Log.d("TAG", answer0.toString())
 
 ## For more usage information - please see:
 * [Receiving push messages and showing notifications](https://github.com/kirillkotov/Push-SDK-Android/wiki/Receiving-push-messages-and-showing-notifications)
-* [SDK method reference page](https://github.com/kirillkotov/Push-SDK-Android/wiki/SDK-method-reference)
+* [SDK method reference page](https://github.com/kirillkotov/Push-SDK-Android/wiki/SDK-methods)
