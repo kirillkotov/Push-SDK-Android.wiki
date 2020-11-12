@@ -25,7 +25,7 @@ val mPlugInReceiver = object : BroadcastReceiver() {
 ```
 
 Do not forget to register the receiver, for example:
-```
+```kotlin
 val filter = IntentFilter()
         filter.addAction(PushKFirebaseService.DEFAULT_BROADCAST_ACTION)
         registerReceiver(mPlugInReceiver, filter)
