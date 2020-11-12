@@ -1,7 +1,3 @@
-## Add Firebase cloud messaging to your project
-
-    TODO: Describe how to
-
 ## Add the SDK to your project
 
 ### Make sure you have declared maven repository in your top(project) level build.gradle
@@ -19,6 +15,10 @@
     dependencies {
         implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
     }
+
+## Add Firebase cloud messaging to your project
+
+    TODO: Describe how to
 
 ## Extend the PushKFirebaseService
 
