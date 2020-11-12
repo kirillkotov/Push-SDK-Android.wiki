@@ -25,19 +25,19 @@ https://firebase.google.com/docs/android/learn-more
 
 Make sure you have declared maven repository in your project (top-level) `build.gradle`
 ```
-    allprojects {
-        repositories {
-            maven {
-                url 'https://jitpack.io'
-            }
+allprojects {
+    repositories {
+        maven {
+            url 'https://jitpack.io'
         }
     }
+}
 ```
 Add dependency to your module (app-level) `build.gradle`
 ```
-    dependencies {
-        implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
-    }
+dependencies {
+    implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
+}
 ```
 ## Extend the PushKFirebaseService
 
@@ -73,14 +73,14 @@ class MyPushKFirebaseService : PushKFirebaseService(
 ```
 Add the service to your `AndroidManifest.xml`
 ```xml
-        <service
-            android:name=".MyPushKFirebaseService"
-            android:enabled="true"
-            android:exported="true"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
-            android:stopWithTask="false">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-            </intent-filter>
-        </service>
+<service
+    android:name=".MyPushKFirebaseService"
+    android:enabled="true"
+    android:exported="true"
+    android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+    android:stopWithTask="false">
+    <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+    </intent-filter>
+</service>
 ```
