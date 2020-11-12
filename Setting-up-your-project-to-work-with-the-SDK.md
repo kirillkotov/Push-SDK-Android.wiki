@@ -46,43 +46,41 @@ Create a class that extends PushKFirebaseService
 Specify "title" and "text" which may be displayed by the system in the "summary notification". 
 
 Read more about receiving push messages and displaying notifications using the PushSDK [here](https://github.com/kirillkotov/Push-SDK-Android/wiki/Receiving-push-messages-and-showing-notifications)
-```
-    class MyPushKMessagingService : PushKFirebaseService(
-        PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text")
-    ) {
-    
-        override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
-            super.onReceiveDataPush(appIsInForeground, remoteMessage)
-        }
-
-        override fun onDisplayNotification(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
-            super.onDisplayNotification(appIsInForeground, remoteMessage)
-        }
-
-        override fun onUnableToDisplayNotification(
-            areNotificationsEnabled: Boolean,
-            appIsInForeground: Boolean,
-            remoteMessage: RemoteMessage
-        ) {
-            super.onUnableToDisplayNotification(
-                areNotificationsEnabled,
-                appIsInForeground,
-                remoteMessage
-            )
-        }
+```kotlin
+class MyPushKFirebaseService : PushKFirebaseService(
+    PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text")
+) {
+    override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
+        super.onReceiveDataPush(appIsInForeground, remoteMessage)
     }
+
+    override fun onDisplayNotification(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
+        super.onDisplayNotification(appIsInForeground, remoteMessage)
+    }
+
+    override fun onUnableToDisplayNotification(
+        areNotificationsEnabled: Boolean,
+        appIsInForeground: Boolean,
+        remoteMessage: RemoteMessage
+    ) {
+        super.onUnableToDisplayNotification(
+            areNotificationsEnabled,
+            appIsInForeground,
+            remoteMessage
+        )
+    }
+}
 ```
 Add the service to your AndroidManifest.xml
 ```
-    <service
-            android:name=".MyPushKMessagingService"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+        <service
+            android:name=".MyPushKFirebaseService"
             android:enabled="true"
             android:exported="true"
-            android:stopWithTask="false"
-            >
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:stopWithTask="false">
             <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
 ```
