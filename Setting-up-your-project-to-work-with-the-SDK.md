@@ -6,7 +6,7 @@
 1. [Extend the PushKFirebaseService](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#Extend-the-PushKFirebaseService)
 1. [Start using the SDK](https://github.com/kirillkotov/Push-SDK-Android/wiki/Start-using-the-SDK)
 
-1. ## Add Firebase cloud messaging to your project
+2. ## Add Firebase cloud messaging to your project
 
 You need to connect your app to your firebase project
 
@@ -21,7 +21,7 @@ https://firebase.google.com/docs/android/learn-more
 
 * Provide your firebase project's cloud messaging server key to the PushSDK representative, and obtain required credentials to work with the SDK
 
-3. ## Add the SDK to your project
+2. ## Add the SDK to your project
 
 Make sure you have declared maven repository in your project (top-level) `build.gradle`
 ```
@@ -39,7 +39,7 @@ dependencies {
     implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
 }
 ```
-4. ## Extend the PushKFirebaseService
+2. ## Extend the PushKFirebaseService
 
 Create a class that extends `PushKFirebaseService`
 
@@ -85,7 +85,7 @@ Add the service to your `AndroidManifest.xml`
 </service>
 ```
 
-5. ## Start using the SDK:
+2. ## Start using the SDK:
 
 Make sure you have extended the `PushKFirebaseService` and added it to the `AndroidManifest.xml`
 
