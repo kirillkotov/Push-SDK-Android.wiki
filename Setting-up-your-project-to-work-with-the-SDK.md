@@ -33,7 +33,7 @@ dependencies {
 ```
 - Make sure you add proper `google-services.json` file to the root of your app module
 
-**You can read our guide on connecting your app to your firebase project here: **
+**You can read our guide on connecting your app to your firebase project here:**
 [Connecting your app to your firebase project](https://github.com/kirillkotov/Push-SDK-Android/wiki/Connecting-your-app-to-your-firebase-project)
 
 Read more at:
