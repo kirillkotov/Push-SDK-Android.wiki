@@ -91,7 +91,7 @@ Add the service to your `AndroidManifest.xml`
 </application>
 ```
 
-## Start using the SDK:
+## Start using the SDK
 
 Make sure you have extended the `PushKFirebaseService` and added it to the `AndroidManifest.xml`
 
