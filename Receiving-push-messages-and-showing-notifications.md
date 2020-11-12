@@ -24,6 +24,13 @@ val mPlugInReceiver = object : BroadcastReceiver() {
 }
 ```
 
+Do not forget to register the receiver, for example:
+```
+val filter = IntentFilter()
+        filter.addAction(PushKFirebaseService.DEFAULT_BROADCAST_ACTION)
+        registerReceiver(mPlugInReceiver, filter)
+```
+
 ## Receiving push messages with PushKFirebaseService
 
 It is recommended to override the PushKFirebaseService methods as shown below
@@ -135,4 +142,18 @@ override fun onUnableToDisplayNotification(
             remoteMessage
         )
     }
+```
+
+## Receiving message when user clicks a notification
+When user clicks a notification, your app will be launched, and you can receive an intent with the following action:
+
+`DEFAULT_NOTIFICATION_ACTION = "pushsdk.intent.action.notification"`
+
+This intent will contain the push data in it's extras as String.
+
+You can obtain it using something like:
+```
+intent.extras?.let{
+    Log.d("TAG", getString("data", "empty"))
+}
 ```
