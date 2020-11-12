@@ -5,6 +5,7 @@
 1. [Add the SDK to your project](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#Add-the-SDK-to-your-project)
 1. [Extend the PushKFirebaseService](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#Extend-the-PushKFirebaseService)
 1. [Start using the SDK](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#start-using-the-sdk)
+1. [More](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#For-more-usage-information)
 
 ## Add Firebase cloud messaging to your project
 
@@ -154,9 +155,9 @@ val answer0 = pushSDK.push_clear_all_device()
 Log.d("TAG", answer0.toString())
 ```
 
-## **Your application should now be able to receive push messages**
+## Your application should now be able to receive push messages
 `Note:` By default, notifications would only appear when your application is in background.
 
-For more usage information - please see:
+## For more usage information - please see:
 * [Receiving push messages and showing notifications](https://github.com/kirillkotov/Push-SDK-Android/wiki/Receiving-push-messages-and-showing-notifications)
 * [SDK method reference page](https://github.com/kirillkotov/Push-SDK-Android/wiki/SDK-method-reference)
