@@ -89,7 +89,7 @@ Add the service to your `AndroidManifest.xml`
 
 Make sure you have extended the `PushKFirebaseService` and added it to the `AndroidManifest.xml`
 
-Init the SDK with the following basic parameters:
+### Init the SDK with the following basic parameters:
 * `context` - the context you would like to use
 * `basePushURL` - base URL path to the API
 
