@@ -11,7 +11,7 @@
 You need to connect your app to your firebase project
 
 ### Either use official documentation:
-    https://firebase.google.com/docs/android/learn-more
+https://firebase.google.com/docs/android/learn-more
 
 ### Or follow our guide(Recommended):
     
