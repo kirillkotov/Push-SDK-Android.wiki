@@ -135,16 +135,24 @@ This will register the device within the system and automatically pick up your c
 
 * **Or register your device by manually specifying your firebase cloud messaging token:**
 ```kotlin
-pushSDK.push_register_new(
+val answer1 = pushSDK.push_register_new(
     "Client_API_Key",  //API key that you would be provided with
     "App_Fingerprint", //APP fingerprint that you would be provided with
     "UserMsisdn", //Device's phone number
     "UserPassword", //password, associated with Device's phone number
     "FCM token" //your firebase cloud messaging token
 )
+Log.d("TAG", answer1.toString())
 ```
 
 This will register the device withing the system and use the specified firebase cloud messaging token
+
+`Note:`
+In case you are trying out this code for the first time, you may want to unregister all devices before registering a new one, so that registration would pass every time. You may do so by adding the following code before registering a device:
+```kotlin
+val answer0 = pushSDK.push_clear_all_device()
+Log.d("TAG", answer0.toString())
+```
 
 ## **Your application should now be able to receive push messages**
 
