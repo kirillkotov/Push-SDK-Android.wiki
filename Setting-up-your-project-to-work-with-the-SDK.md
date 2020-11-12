@@ -38,6 +38,7 @@ https://firebase.google.com/docs/android/learn-more
 ## Get credentials for your app
 
 * Provide your firebase project's cloud messaging server key to the PushSDK representative, and obtain required credentials to work with the SDK
+`TODO: Pic`
 
 ## Add the SDK to your project
 
