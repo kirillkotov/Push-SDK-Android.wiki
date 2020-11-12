@@ -17,7 +17,7 @@
 
 * Add required dependencies to your android studio project (either manually or use Firebase Assistant plugin for Android Studio)
 
-![image](https://user-images.githubusercontent.com/34152018/98971474-c6022d00-2543-11eb-99a7-11ae7ebca0f6.png)
+![image](https://user-images.githubusercontent.com/34152018/98976148-96eeba00-2549-11eb-867e-62414db0d88f.png)
 
 ![image](https://user-images.githubusercontent.com/34152018/98973644-930d6880-2546-11eb-9a4d-cf2c1437d815.png)
 
