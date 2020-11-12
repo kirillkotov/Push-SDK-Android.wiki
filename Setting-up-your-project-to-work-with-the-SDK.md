@@ -8,11 +8,13 @@
 
 * ## Add Firebase cloud messaging to your project
 
+You need to connect your app to your firebase project
+
 Either use official documentation:
     https://firebase.google.com/docs/android/learn-more
 
-Or follow our guide:
-
+Or follow our guide(Recommended):
+    
     TODO: Describe
 
 * ## Get credentials for your app
