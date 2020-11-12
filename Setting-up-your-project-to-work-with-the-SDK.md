@@ -5,7 +5,7 @@
 1. [Add the SDK to your project](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#Add-the-SDK-to-your-project)
 1. [Extend the PushKFirebaseService](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#Extend-the-PushKFirebaseService)
 1. [Start using the SDK](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#start-using-the-sdk)
-1. [More](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#For-more-usage-information)
+1. [More](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#for-more-usage-information---please-see)
 
 ## Add Firebase cloud messaging to your project
 
