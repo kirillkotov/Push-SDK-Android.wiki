@@ -1,10 +1,10 @@
-# Add the SDK to your project
+## Add the SDK to your project
 
     dependencies {
         implementation 'com.github.kirillkotov:Push-SDK-Android:1.0.0.47'
     }
 
-# Extend the PushKFirebaseService
+## Extend the PushKFirebaseService
 
 ### Create a class that extends PushKFirebaseService
 
@@ -33,7 +33,7 @@
         }
     }
 
-## Add the service to your AndroidManifest.xml
+### Add the service to your AndroidManifest.xml
 
     <service
             android:name=".MyPushKMessagingService"
