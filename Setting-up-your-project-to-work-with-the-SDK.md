@@ -1,9 +1,10 @@
 # Table of contents
 
-1. [add-firebase-cloud-messaging-to-your-project](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#add-firebase-cloud-messaging-to-your-project)
+1. [Add Firebase cloud messaging to your project](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#add-firebase-cloud-messaging-to-your-project)
 2. Get credentials for your app
-3. Add SDK to your project
-4. Start using the SDK
+3. [Add SDK to your project](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#Add-SDK-to-your-project)
+4. [Extend the PushKFirebaseService](https://github.com/kirillkotov/Push-SDK-Android/wiki/Setting-up-your-project-to-work-with-the-SDK#Extend-the-PushKFirebaseService)
+5. [Start using the SDK](https://github.com/kirillkotov/Push-SDK-Android/wiki/Start-using-the-SDK)
 
 ## Add Firebase cloud messaging to your project
 
