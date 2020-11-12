@@ -1,4 +1,4 @@
-## Add Firebase to your project
+## Add Firebase cloud messaging to your project
 
     TODO: Describe how to
 
