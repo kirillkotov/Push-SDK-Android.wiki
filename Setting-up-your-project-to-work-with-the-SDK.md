@@ -42,7 +42,7 @@ Add dependency to your module (app-level) build.gradle
 Create a class that extends PushKFirebaseService
 
 * Specify "title" and "text" which may be displayed by the system in the "summary notification"
-* Or read more about receiving push messages and displaying notifications ~~here~~
+* Or read more about receiving push messages and displaying notifications ~~here~~.
     
     class MyPushKMessagingService : PushKFirebaseService(
         PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text")
