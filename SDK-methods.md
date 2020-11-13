@@ -1,5 +1,11 @@
 # THE PAGE IS UNDER DEVELOPMENT, INFORMATION MAY NOT BE EXHAUSTIVE, ACTUAL INFORMATION MAY DIFFER
 
+# Documentation:
+
+see:
+
+https://kirillkotov.github.io/Push-SDK-Android/com/push/android/pushsdkandroid/PushSDK.html
+
 # PushSDK class
 
 Main class, used for initialization
