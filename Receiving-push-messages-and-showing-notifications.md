@@ -7,9 +7,19 @@ Whenever a push message is received, a broadcast is sent via intent:
 ```kotlin
 const val DEFAULT_BROADCAST_ACTION = "com.push.android.pushsdkandroid.Push"
 
+!not an actual code, ONLY AN EXAMPLE!
 Intent().apply {
     action = DEFAULT_BROADCAST_ACTION
     sendBroadcast(this)
+}
+```
+
+This intent will contain the push data in it's extras as String.
+
+You can obtain it using something like:
+```
+intent.extras?.let{
+    Log.d("TAG", getString("data", "empty"))
 }
 ```
 
@@ -37,9 +47,9 @@ It is recommended to override the PushKFirebaseService methods as shown below
 
 ```kotlin
 class MyPushKFirebaseService : PushKFirebaseService(
-    PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text"),
-    PARAM_NOTIFICATIONS_ICON_RESOURCE_ID = android.R.drawable.ic_notification_overlay,
-    PARAM_NOTIFICATIONS_STYLE = NotificationStyle.LARGE_ICON
+    private val summaryNotificationTitleAndText: Pair<String, String>?,
+    private val notificationIconResourceId: Int = android.R.drawable.ic_notification_overlay,
+    private val notificationStyle: NotificationStyle = NotificationStyle.LARGE_ICON
 ) {
     override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
         super.onReceiveDataPush(appIsInForeground, remoteMessage)
@@ -64,7 +74,7 @@ class MyPushKFirebaseService : PushKFirebaseService(
 ```
 
 You can configure your notifications by passing the following parameters into the constructor:
-* `PARAM_NOTIFICATIONS_SUMMARY_TITLE_AND_TEXT = Pair("title", "text")`
+* `summaryNotificationTitleAndText = Pair("title", "text")`
 
 Summary notification title and text <title, text>, used for displaying a "summary notification" which serves as a root notification for other notifications
 
@@ -72,11 +82,11 @@ Notifications will not be bundled(grouped) if null
 
 Learn more: https://developer.android.com/training/notify-user/group
 
-* `PARAM_NOTIFICATIONS_ICON_RESOURCE_ID = android.R.drawable.ic_notification_overlay`
+* `notificationIconResourceId= android.R.drawable.ic_notification_overlay`
 
 An icon resource id, this will be used as small icon for notifications
 
-* `PARAM_NOTIFICATIONS_STYLE: NotificationStyle = NotificationStyle.LARGE_ICON`
+* `notificationStyle: NotificationStyle = NotificationStyle.LARGE_ICON`
 
 Notification style, all notifications will use the specified style. 
 
