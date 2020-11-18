@@ -6,8 +6,10 @@ The feature is soon to be reworked, so it is not recommended to use it this way 
 Whenever a push message is received, a broadcast is sent via intent:
 ```kotlin
 const val DEFAULT_BROADCAST_ACTION = "com.push.android.pushsdkandroid.Push"
+```
 
 !not an actual code, ONLY AN EXAMPLE!
+```kotlin
 Intent().apply {
     action = DEFAULT_BROADCAST_ACTION
     sendBroadcast(this)
