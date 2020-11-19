@@ -5,6 +5,7 @@ The feature is soon to be reworked, so it is not recommended to use it this way 
 
 Whenever a push message is received, a broadcast is sent via intent:
 ```kotlin
+//it is recommended to use the constant itself, rather than the value
 const val DEFAULT_BROADCAST_ACTION = "com.push.android.pushsdkandroid.Push"
 ```
 
@@ -159,7 +160,10 @@ override fun onUnableToDisplayNotification(
 ## Receiving message when user clicks a notification
 When user clicks a notification, your app will be launched, and you can receive an intent with the following action:
 
-`DEFAULT_NOTIFICATION_ACTION = "pushsdk.intent.action.notification"`
+```kotlin
+//it is recommended to use the constant itself, rather than the value
+DEFAULT_NOTIFICATION_ACTION = "pushsdk.intent.action.notification"
+```
 
 This intent will contain the push data in it's extras as String.
 
