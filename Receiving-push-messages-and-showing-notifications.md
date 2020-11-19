@@ -162,7 +162,7 @@ When user clicks a notification, your app will be launched, and you can receive 
 
 ```kotlin
 //it is recommended to use the constant itself, rather than the value
-DEFAULT_NOTIFICATION_ACTION = "pushsdk.intent.action.notification"
+const val DEFAULT_NOTIFICATION_ACTION = "pushsdk.intent.action.notification"
 ```
 
 This intent will contain the push data in it's extras as String.
