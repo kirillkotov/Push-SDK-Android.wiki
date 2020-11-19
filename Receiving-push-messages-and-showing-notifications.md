@@ -49,7 +49,7 @@ It is recommended to override the PushKFirebaseService methods as shown below
 
 ```kotlin
 class MyPushKFirebaseService : PushKFirebaseService(
-    summaryNotificationTitleAndText = Pair<String, String>?,
+    summaryNotificationTitleAndText = Pair("title", "text"),
     notificationIconResourceId = android.R.drawable.ic_notification_overlay,
     notificationStyle = NotificationStyle.LARGE_ICON
 ) {
