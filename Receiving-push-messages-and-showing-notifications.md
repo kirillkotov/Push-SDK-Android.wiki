@@ -49,9 +49,9 @@ It is recommended to override the PushKFirebaseService methods as shown below
 
 ```kotlin
 class MyPushKFirebaseService : PushKFirebaseService(
-    private val summaryNotificationTitleAndText: Pair<String, String>?,
-    private val notificationIconResourceId: Int = android.R.drawable.ic_notification_overlay,
-    private val notificationStyle: NotificationStyle = NotificationStyle.LARGE_ICON
+    summaryNotificationTitleAndText: Pair<String, String>?,
+    notificationIconResourceId: Int = android.R.drawable.ic_notification_overlay,
+    notificationStyle: NotificationStyle = NotificationStyle.LARGE_ICON
 ) {
     override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
         super.onReceiveDataPush(appIsInForeground, remoteMessage)
