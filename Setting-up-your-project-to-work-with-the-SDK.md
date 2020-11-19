@@ -140,7 +140,7 @@ Make sure you have extended the `PushKFirebaseService` and added it to the `Andr
 ```kotlin
 val pushSDK = PushSDK(
     context = this,
-    baseApiUrl = "https://yourapilink.com/version/"
+    baseApiUrl = "https://yourapilink.com/version" //e.g. https://yourapilink.com/3.0
 )
 ```
 
