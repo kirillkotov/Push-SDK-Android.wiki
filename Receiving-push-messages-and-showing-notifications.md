@@ -196,8 +196,8 @@ You can obtain it using something like:
 ```kotlin
 intent?.let {
     if (it.action == PushSDK.NOTIFICATION_CLICK_INTENT_ACTION) {
-        it.extras?.let {
-            Log.d("TAG", getString(PushSDK.NOTIFICATION_CLICK_PUSH_DATA_EXTRA_NAME, "empty"))
+        it.extras?.apply {
+            Log.d("TAG", getString(PushSDK.NOTIFICATION_CLICK_PUSH_DATA_EXTRA_NAME).toString())
         }
     }
 }
