@@ -43,7 +43,7 @@ The broadcast can be received using BroadcastReceiver in your code like this:
     private val mPlugInReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
-                PushSDK.BROADCAST_PUSH_DATA_EXTRA_NAME-> {
+                PushSDK.BROADCAST_PUSH_DATA_INTENT_ACTION-> {
                     intent.extras?.let {
                         Log.d("TAG1", it.getString(PushSDK.BROADCAST_PUSH_DATA_EXTRA_NAME).toString())
                     }
