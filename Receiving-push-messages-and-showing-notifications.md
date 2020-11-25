@@ -1,6 +1,9 @@
 ## Intent broadcast
 
+### Push data broadcast
+
 Whenever a push message is received, a broadcast is sent via intent:
+
 `!not the actual code, ONLY AN EXAMPLE!`
 ```kotlin
 Intent().apply {
@@ -13,7 +16,25 @@ Intent().apply {
 const val BROADCAST_PUSH_DATA_INTENT_ACTION = "com.push.android.pushsdkandroid.Push"
 ```
 
-This intent will contain the push data in it's extras as String.
+### Queue broadcast
+
+When you call `pushSDK.checkMessageQueue()`, if there are any undelivered messages - they will be sent via broadcast
+
+`!not the actual code, ONLY AN EXAMPLE!`
+```kotlin
+Intent().apply {
+    action = BROADCAST_QUEUE_INTENT_ACTION
+    sendBroadcast(this)
+}
+```
+```kotlin
+//it is recommended to use the constant itself, rather than the value
+const val BROADCAST_QUEUE_INTENT_ACTION= "com.push.android.pushsdkandroid.Push"
+```
+
+### Receiving the broadcast
+
+Such intent will contain the push data/queued messages in it's extras as String.
 
 You can obtain it using BroadcastReceiver:
 
@@ -22,12 +43,12 @@ The broadcast can be received using BroadcastReceiver in your code like this:
     private val mPlugInReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
-                PushSDK.BROADCAST_QUEUE_INTENT_ACTION -> {
+                PushSDK.BROADCAST_PUSH_DATA_EXTRA_NAME-> {
                     intent.extras?.let {
-                        Log.d("TAG1", it.getString(PushSDK.BROADCAST_QUEUE_EXTRA_NAME).toString())
+                        Log.d("TAG1", it.getString(PushSDK.BROADCAST_PUSH_DATA_EXTRA_NAME).toString())
                     }
                 }
-                PushSDK.BROADCAST_PUSH_DATA_INTENT_ACTION -> {
+                PushSDK.BROADCAST_QUEUE_INTENT_ACTION-> {
                     intent.extras?.let {
                         Log.d("TAG2", it.getString(PushSDK.BROADCAST_QUEUE_EXTRA_NAME).toString())
                     }
