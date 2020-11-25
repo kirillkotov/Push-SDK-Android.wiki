@@ -1,47 +1,51 @@
 ## Intent broadcast
-`WARNING`
-The feature is soon to be reworked, so it is not recommended to use it this way yet
-`WARNING`
 
 Whenever a push message is received, a broadcast is sent via intent:
-```kotlin
-//it is recommended to use the constant itself, rather than the value
-const val DEFAULT_BROADCAST_ACTION = "com.push.android.pushsdkandroid.Push"
-```
-
 `!not the actual code, ONLY AN EXAMPLE!`
 ```kotlin
 Intent().apply {
-    action = DEFAULT_BROADCAST_ACTION
+    action = BROADCAST_PUSH_DATA_INTENT_ACTION
     sendBroadcast(this)
 }
+```
+```kotlin
+//it is recommended to use the constant itself, rather than the value
+const val BROADCAST_PUSH_DATA_INTENT_ACTION = "com.push.android.pushsdkandroid.Push"
 ```
 
 This intent will contain the push data in it's extras as String.
 
-You can obtain it using something like:
-```
-intent.extras?.let{
-    Log.d("TAG", getString("data", "empty"))
-}
-```
+You can obtain it using BroadcastReceiver:
 
 The broadcast can be received using BroadcastReceiver in your code like this:
 ```kotlin
-val mPlugInReceiver = object : BroadcastReceiver() {
+    private val mPlugInReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            PushKPushMess.message?.let {
-                Log.d("TAG", it)
+            when (intent.action) {
+                PushSDK.BROADCAST_QUEUE_INTENT_ACTION -> {
+                    intent.extras?.let {
+                        Log.d("TAG1", it.getString(PushSDK.BROADCAST_QUEUE_EXTRA_NAME).toString())
+                    }
+                }
+                PushSDK.BROADCAST_PUSH_DATA_INTENT_ACTION -> {
+                    intent.extras?.let {
+                        Log.d("TAG2", it.getString(PushSDK.BROADCAST_QUEUE_EXTRA_NAME).toString())
+                    }
+                }
+            }
         }
     }
-}
 ```
 
-Do not forget to register the receiver, for example:
+Do not forget to register the receiver, for example in your activity:
 ```kotlin
-val filter = IntentFilter()
-        filter.addAction(PushKFirebaseService.DEFAULT_BROADCAST_ACTION)
+    override fun onStart() {
+        super.onStart()
+        val filter = IntentFilter()
+        filter.addAction(PushSDK.BROADCAST_PUSH_DATA_INTENT_ACTION)
+        filter.addAction(PushSDK.BROADCAST_QUEUE_INTENT_ACTION)
         registerReceiver(mPlugInReceiver, filter)
+    }
 ```
 
 ## Receiving push messages with PushKFirebaseService
@@ -162,14 +166,18 @@ When user clicks a notification, your app will be launched, and you can receive 
 
 ```kotlin
 //it is recommended to use the constant itself, rather than the value
-const val DEFAULT_NOTIFICATION_ACTION = "pushsdk.intent.action.notification"
+const val NOTIFICATION_CLICK_INTENT_ACTION = "pushsdk.intent.action.notification"
 ```
 
 This intent will contain the push data in it's extras as String.
 
 You can obtain it using something like:
-```
-intent.extras?.let{
-    Log.d("TAG", getString("data", "empty"))
+```kotlin
+intent?.let {
+    if (it.action == PushSDK.NOTIFICATION_CLICK_INTENT_ACTION) {
+        it.extras?.let {
+            Log.d("TAG", getString(PushSDK.NOTIFICATION_CLICK_PUSH_DATA_EXTRA_NAME, "empty"))
+        }
+    }
 }
 ```
