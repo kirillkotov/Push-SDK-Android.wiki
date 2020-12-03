@@ -75,7 +75,7 @@ Add dependency to your module (app-level) `build.gradle`
 ```
 dependencies {
     ...
-    implementation 'com.github.kirillkotov:Push-SDK-Android:v1.0.0.50'
+    implementation 'com.github.kirillkotov:Push-SDK-Android:v1.0.0.51'
 }
 ```
 
