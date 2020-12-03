@@ -78,6 +78,18 @@ dependencies {
     implementation 'com.github.kirillkotov:Push-SDK-Android:v1.0.0.50'
 }
 ```
+
+>v1.0.0.50 and higher now support http protocol
+
+To use http protocol instead of https, add `android:usesCleartextTraffic="true"` to your application tag inside android manifest
+```
+<application
+        ...
+
+        android:usesCleartextTraffic="true"
+        >
+```
+
 ## Extend the PushKFirebaseService
 
 Create a class that extends `PushKFirebaseService`
