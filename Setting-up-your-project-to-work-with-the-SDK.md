@@ -75,11 +75,12 @@ Add dependency to your module (app-level) `build.gradle`
 ```
 dependencies {
     ...
+    //or use a newer version if available
     implementation 'com.github.kirillkotov:Push-SDK-Android:v1.0.0.52-RELEASE'
 }
 ```
 
->v1.0.0.50 and higher now support http protocol
+>v1.0.0.50 and higher now supports http protocol (in case your remote api is using http)
 
 To use http protocol instead of https, add `android:usesCleartextTraffic="true"` to your application tag inside android manifest
 ```
@@ -101,6 +102,15 @@ Read more about receiving push messages and displaying notifications using the P
 class MyPushKFirebaseService : PushKFirebaseService(
     summaryNotificationTitleAndText = Pair("title", "text")
 ) {
+
+    override fun setNotificationStyle(
+        notificationConstruct: NotificationCompat.Builder,
+        data: Map<String, String>,
+        notificationStyle: NotificationStyle
+    ) {
+        super.setNotificationStyle(notificationConstruct, data, notificationStyle)
+    }
+
     override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
         super.onReceiveDataPush(appIsInForeground, remoteMessage)
     }
