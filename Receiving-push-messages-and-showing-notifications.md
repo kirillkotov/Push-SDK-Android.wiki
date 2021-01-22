@@ -76,9 +76,18 @@ It is recommended to override the PushKFirebaseService methods as shown below
 ```kotlin
 class MyPushKFirebaseService : PushKFirebaseService(
     summaryNotificationTitleAndText = Pair("title", "text"),
-    notificationIconResourceId = android.R.drawable.ic_notification_overlay,
-    notificationStyle = NotificationStyle.LARGE_ICON
+    notificationIconResourceId = android.R.drawable.ic_notification_overlay
 ) {
+    override fun setNotificationStyle(
+        notificationConstruct: NotificationCompat.Builder,
+        data: Map<String, String>,
+        notificationStyle: NotificationStyle
+    ) {
+        //change the notification style by passing a different value as "notificationStyle"
+        super.setNotificationStyle(notificationConstruct, data, notificationStyle = NotificationStyle.BIG_TEXT)
+        //super.setNotificationStyle(notificationConstruct, data, notificationStyle = NotificationStyle.BIG_PICTURE)
+    }
+
     override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
         super.onReceiveDataPush(appIsInForeground, remoteMessage)
     }
@@ -114,32 +123,61 @@ Learn more: https://developer.android.com/training/notify-user/group
 
 An icon resource id, this will be used as small icon for notifications
 
-* `notificationStyle: NotificationStyle = NotificationStyle.LARGE_ICON`
+### Specifying notification style can either be achieved by passing a value into `setNotificationStyle` method, or overriding it:
 
-Notification style, all notifications will use the specified style. 
+One of it's parameters is `notificationConstruct: NotificationCompat.Builder` which you can use for chaining.
+
+* Specifying one of the styles, provided by the SDK:
+
+```kotlin
+override fun setNotificationStyle(
+        notificationConstruct: NotificationCompat.Builder,
+        data: Map<String, String>,
+        notificationStyle: NotificationStyle
+    ) {
+        super.setNotificationStyle(notificationConstruct, data, notificationStyle = NotificationStyle.BIG_TEXT)
+        //super.setNotificationStyle(notificationConstruct, data, notificationStyle = NotificationStyle.BIG_PICTURE)
+    }
+```
 
 Current styles are:
 ```kotlin
 enum class NotificationStyle {
         /**
-         * Default style
-         * Plain title/text notification
+         * Shows notification without a style;
+         * Text will be displayed as single line;
+         * Will display the picture as large icon if push message has one
          */
-        DEFAULT_PLAIN_TEXT,
+        NO_STYLE,
 
         /**
-         * shows image as large icon
-         * or uses default style if image can not be displayed
+         * Default style (Recommended);
+         * Sets "Big text" style to allow multiple lines of text;
+         * Will display the picture as large icon if push message has one
          */
-        LARGE_ICON,
+        BIG_TEXT,
 
         /**
-         * shows image as big picture
-         * or uses default style if image can not be displayed
+         * Shows image as big picture;
+         * Or uses default style (no style) if image can not be displayed
          */
         BIG_PICTURE
     }
 ```
+
+* Manually chaining your style to the `NotificationCompat.Builder` object:
+
+```kotlin
+override fun setNotificationStyle(
+        notificationConstruct: NotificationCompat.Builder,
+        data: Map<String, String>,
+        notificationStyle: NotificationStyle
+    ) {
+        //in this case you should not have the "super.setNotificationStyle()" call
+        notificationConstruct.setStyle(NotificationCompat.BigTextStyle())
+    }
+```
+
 ### Methods:
 
 * `onReceiveDataPush`
