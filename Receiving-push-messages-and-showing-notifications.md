@@ -123,9 +123,9 @@ Learn more: https://developer.android.com/training/notify-user/group
 
 An icon resource id, this will be used as small icon for notifications
 
-### Specifying notification style can either be achieved by passing a value into `setNotificationStyle` method, or overriding it:
+### Specifying notification style
 
-One of it's parameters is `notificationConstruct: NotificationCompat.Builder` which you can use for chaining.
+It can either be achieved by passing a value into `setNotificationStyle()` method, or overriding it. One of it's parameters is `notificationConstruct: NotificationCompat.Builder` which you can use for chaining.
 
 * Specifying one of the styles, provided by the SDK:
 
@@ -178,7 +178,7 @@ override fun setNotificationStyle(
     }
 ```
 
-### Methods:
+### Callbacks:
 
 * `onReceiveDataPush`
 
