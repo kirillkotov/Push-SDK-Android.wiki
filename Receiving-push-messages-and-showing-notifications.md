@@ -58,6 +58,8 @@ The broadcast can be received using BroadcastReceiver in your code like this:
     }
 ```
 
+`Note:` Upon receiving notifications this way, you should manually send a delivery report for the message if you want one, as delivery reports will not be sent automatically if no notification was sent
+
 Do not forget to register the receiver, for example in your activity:
 ```kotlin
     override fun onStart() {
@@ -78,35 +80,87 @@ class MyPushKFirebaseService : PushKFirebaseService(
     summaryNotificationTitleAndText = Pair("title", "text"),
     notificationIconResourceId = android.R.drawable.ic_notification_overlay
 ) {
-    override fun setNotificationStyle(
-        notificationConstruct: NotificationCompat.Builder,
-        data: Map<String, String>,
-        notificationStyle: NotificationStyle
-    ) {
-        //change the notification style by passing a different value as "notificationStyle"
-        super.setNotificationStyle(notificationConstruct, data, notificationStyle = NotificationStyle.BIG_TEXT)
-        //super.setNotificationStyle(notificationConstruct, data, notificationStyle = NotificationStyle.BIG_PICTURE)
-    }
-
-    override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
-        super.onReceiveDataPush(appIsInForeground, remoteMessage)
-    }
-
-    override fun onDisplayNotification(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
-        super.onDisplayNotification(appIsInForeground, remoteMessage)
-    }
-
-    override fun onUnableToDisplayNotification(
-        areNotificationsEnabled: Boolean,
+    
+    /**
+     * Called when data push is received from the Messaging Hub
+     */
+    override fun onReceiveDataPush(
         appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
         remoteMessage: RemoteMessage
     ) {
-        super.onUnableToDisplayNotification(
-            areNotificationsEnabled,
+        super.onReceiveDataPush(
             appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
+            remoteMessage
+        )
+
+        //can be used to configure, for example set "isDoNotDisturbModeActive" to false,
+        // to send notifications in "Do not disturb mode" anyways
+//        super.onReceiveDataPush(
+//            appIsInForeground = appIsInForeground,
+//            isDoNotDisturbModeActive = false,
+//            areNotificationsEnabled = areNotificationsEnabled,
+//            isNotificationChannelMuted = isNotificationChannelMuted,
+//            remoteMessage = remoteMessage
+//        )
+    }
+
+    /**
+     * Prepares NotificationCompat.Builder object for showing
+     */
+    override fun prepareNotification(data: Map<String, String>): NotificationCompat.Builder? {
+        return super.prepareNotification(data)
+        //can customize NotificationCompat.Builder object here, e.g.:
+//        val notificationConstruct = pushSdkNotificationManager.constructNotification(data, PushSdkNotificationManager.NotificationStyle.BIG_TEXT)
+//        notificationConstruct?.apply {
+//            setContentText("some new text")
+//        }
+//        return notificationConstruct
+    }
+
+    /**
+     * Callback - when notification is sent
+     */
+    override fun onNotificationSent(
+        appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
+        remoteMessage: RemoteMessage
+    ) {
+        super.onNotificationSent(
+            appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
             remoteMessage
         )
     }
+
+    /**
+     * Callback - when notification will not be sent
+     */
+    override fun onNotificationWontBeSent(
+        appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
+        remoteMessage: RemoteMessage
+    ) {
+        super.onNotificationWontBeSent(
+            appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
+            remoteMessage
+        )
+    }
+
 }
 ```
 
@@ -125,18 +179,21 @@ An icon resource id, this will be used as small icon for notifications
 
 ### Specifying notification style
 
-It can either be achieved by passing a value into `setNotificationStyle()` method, or overriding it. One of it's parameters is `notificationConstruct: NotificationCompat.Builder` which you can use for chaining.
+It can be achieved by overriding the `prepareNotification()` method. 
+
+`You don't have to override the method if you want default behavior`
 
 * Specifying one of the styles, provided by the SDK:
 
 ```kotlin
-override fun setNotificationStyle(
-        notificationConstruct: NotificationCompat.Builder,
-        data: Map<String, String>,
-        notificationStyle: NotificationStyle
-    ) {
-        super.setNotificationStyle(notificationConstruct, data, notificationStyle = NotificationStyle.BIG_TEXT)
-        //super.setNotificationStyle(notificationConstruct, data, notificationStyle = NotificationStyle.BIG_PICTURE)
+    override fun prepareNotification(data: Map<String, String>): NotificationCompat.Builder? {
+        //return super.prepareNotification(data)
+        //can customize NotificationCompat.Builder object here, e.g.:
+        val notificationConstruct = pushSdkNotificationManager.constructNotification(data, PushSdkNotificationManager.NotificationStyle.BIG_TEXT)
+        notificationConstruct?.apply {
+            setContentText("some new text")
+        }
+        return notificationConstruct
     }
 ```
 
@@ -168,53 +225,98 @@ enum class NotificationStyle {
 * Manually chaining your style to the `NotificationCompat.Builder` object:
 
 ```kotlin
-override fun setNotificationStyle(
-        notificationConstruct: NotificationCompat.Builder,
-        data: Map<String, String>,
-        notificationStyle: NotificationStyle
-    ) {
-        //in this case you should not have the "super.setNotificationStyle()" call
-        notificationConstruct.setStyle(NotificationCompat.BigTextStyle())
+override fun prepareNotification(data: Map<String, String>): NotificationCompat.Builder? {
+        //return super.prepareNotification(data)
+        //can customize NotificationCompat.Builder object here, e.g.:
+        val notificationConstruct = pushSdkNotificationManager.constructNotification(data, PushSdkNotificationManager.NotificationStyle.NO_STYLE)
+        notificationConstruct?.apply {
+            setContentTitle("some new text")
+            setContentText("some new text")
+            setStyle(NotificationCompat.BigTextStyle())
+        }
+        return notificationConstruct
     }
 ```
 
 ### Callbacks:
 
+Callbacks provide certain information that is used to determine whether to send notification or not.
+
 * `onReceiveDataPush`
 
 Called when a data push is received. 
 
-You can remove the `super.` call to disable notifications, and handle data pushes your way instead. That would disable `onDisplayNotification` and `onUnableToDisplayNotification` calls as well.
+You can remove the `super.` call to disable notifications, and handle data pushes your way instead. That would disable `onNotificationSent` and `onNotificationWontBeSent` calls as well.
 
 ```kotlin
-override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
-    super.onReceiveDataPush(appIsInForeground, remoteMessage)
-}
+override fun onReceiveDataPush(
+        appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
+        remoteMessage: RemoteMessage
+    ) {
+        super.onReceiveDataPush(
+            appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
+            remoteMessage
+        )
+
+        //can be used to configure, for example set "isDoNotDisturbModeActive" to false,
+        // to send notifications in "Do not disturb mode" anyways
+//        super.onReceiveDataPush(
+//            appIsInForeground = appIsInForeground,
+//            isDoNotDisturbModeActive = false,
+//            areNotificationsEnabled = areNotificationsEnabled,
+//            isNotificationChannelMuted = isNotificationChannelMuted,
+//            remoteMessage = remoteMessage
+//        )
+    }
 ```
 
 * `onDisplayNotification`
 
-Called when a notification is displayed
+Called when a notification is sent
+
+`Note:` Best effort is made, however displaying notification is not guaranteed
 
 ```kotlin
-override fun onDisplayNotification(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
-    super.onDisplayNotification(appIsInForeground, remoteMessage)
-}
-```
-
-* `onUnableToDisplayNotification`
-
-Called when a notification can not be displayed, but should be. For example when user disabled notifications in the app's settings.
-
-```kotlin
-override fun onUnableToDisplayNotification(
-        areNotificationsEnabled: Boolean,
+override fun onNotificationSent(
         appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
         remoteMessage: RemoteMessage
     ) {
-        super.onUnableToDisplayNotification(
-            areNotificationsEnabled,
+        super.onNotificationSent(
             appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
+            remoteMessage
+        )
+    }
+```
+
+* `onNotificationWontBeSent`
+
+Called when notification will not be sent. For example when user disabled notifications in the app's settings.
+
+```kotlin
+override fun onNotificationWontBeSent(
+        appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
+        remoteMessage: RemoteMessage
+    ) {
+        super.onNotificationWontBeSent(
+            appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
             remoteMessage
         )
     }
