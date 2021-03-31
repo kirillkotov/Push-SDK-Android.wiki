@@ -76,7 +76,7 @@ Add dependency to your module (app-level) `build.gradle`
 dependencies {
     ...
     //or use a newer version if available
-    implementation 'com.github.kirillkotov:Push-SDK-Android:v1.0.0.54-RELEASE'
+    implementation 'com.github.kirillkotov:Push-SDK-Android:v1.0.0.55-RELEASE'
 }
 ```
 
@@ -111,25 +111,86 @@ class MyPushKFirebaseService : PushKFirebaseService(
         super.setNotificationStyle(notificationConstruct, data, notificationStyle)
     }
 
-    override fun onReceiveDataPush(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
-        super.onReceiveDataPush(appIsInForeground, remoteMessage)
-    }
-
-    override fun onDisplayNotification(appIsInForeground: Boolean, remoteMessage: RemoteMessage) {
-        super.onDisplayNotification(appIsInForeground, remoteMessage)
-    }
-
-    override fun onUnableToDisplayNotification(
-        areNotificationsEnabled: Boolean,
+    /**
+     * Called when data push is received from the Messaging Hub
+     */
+    override fun onReceiveDataPush(
         appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
         remoteMessage: RemoteMessage
     ) {
-        super.onUnableToDisplayNotification(
-            areNotificationsEnabled,
+        super.onReceiveDataPush(
             appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
+            remoteMessage
+        )
+
+        //can be used to configure, for example set "isDoNotDisturbModeActive" to false,
+        // to send notifications in "Do not disturb mode" anyways
+//        super.onReceiveDataPush(
+//            appIsInForeground = appIsInForeground,
+//            isDoNotDisturbModeActive = false,
+//            areNotificationsEnabled = areNotificationsEnabled,
+//            isNotificationChannelMuted = isNotificationChannelMuted,
+//            remoteMessage = remoteMessage
+//        )
+    }
+
+    /**
+     * Callback - when notification is sent
+     */
+    override fun onNotificationSent(
+        appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
+        remoteMessage: RemoteMessage
+    ) {
+        super.onNotificationSent(
+            appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
             remoteMessage
         )
     }
+
+    /**
+     * Callback - when notification will not be sent
+     */
+    override fun onNotificationWontBeSent(
+        appIsInForeground: Boolean,
+        isDoNotDisturbModeActive: Boolean,
+        areNotificationsEnabled: Boolean,
+        isNotificationChannelMuted: Boolean,
+        remoteMessage: RemoteMessage
+    ) {
+        super.onNotificationWontBeSent(
+            appIsInForeground,
+            isDoNotDisturbModeActive,
+            areNotificationsEnabled,
+            isNotificationChannelMuted,
+            remoteMessage
+        )
+    }
+
+    /**
+     * Prepares NotificationCompat.Builder object for showing
+     */
+    override fun prepareNotification(data: Map<String, String>): NotificationCompat.Builder? {
+        return super.prepareNotification(data)
+        //can customize NotificationCompat.Builder object here, e.g.:
+//        val notificationConstruct = pushSdkNotificationManager.constructNotification(data, PushSdkNotificationManager.NotificationStyle.BIG_TEXT)
+//        notificationConstruct?.apply {
+//            setContentText("some new text")
+//        }
+//        return notificationConstruct
+    }
+
 }
 ```
 Add the service to your `AndroidManifest.xml`
@@ -174,7 +235,7 @@ val answer1 = pushSDK.registerNewDevice(
     "clientAPIKey",  //API key that you would be provided with
     "appFingerprint", //APP fingerprint that you would be provided with
     "88002000600", //Device's phone number
-    "UserPassword" //password, associated with Device's phone number
+    "UserPassword" //password, associated with Device's phone number (legacy - it is unused, you can put any value)
 )
 Log.d("TAG", answer1.toString())
 ```
@@ -199,7 +260,7 @@ val answer1 = pushSDK.registerNewDevice(
     "clientAPIKey",  //API key that you would be provided with
     "appFingerprint", //APP fingerprint that you would be provided with
     "userMsisdn", //Device's phone number
-    "userPassword", //password, associated with Device's phone number
+    "userPassword", //password, associated with Device's phone number (legacy - it is unused, you can put any value)
     "firebaseToken" //your firebase cloud messaging token  (Optional)
 )
 Log.d("TAG", answer1.toString())
